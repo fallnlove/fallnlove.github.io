@@ -1,39 +1,35 @@
 ---
 ---
-{% assign highlight = page.highlights[entry.key] %}
 <article id="{{ entry.key }}">
-  <div class="paper-heading">
-    <h3>
-      <a href="{{ entry.url }}">{{ entry.title }}</a>
-    </h3>
-    <span class="venue">
-      {% if entry.abbr == 'arXiv' %}Preprint{% else %}{{ entry.abbr }}{% endif %}
-      {{ entry.year }}
-    </span>
-  </div>
+  <h3>
+    <a href="{{ entry.url }}">{{ entry.title }}</a>
+  </h3>
   <p class="authors">
-    {% for author in entry.author_array -%}
-      {%- assign last = author.last | remove: '*' -%}
-      {%- assign full_name = author.first | append: ' ' | append: author.last -%}
-      {%- if author.first == site.first_name and last == site.last_name -%}
+    {% for author in entry.author_array %}
+      {% assign last = author.last | remove: '*' %}
+      {% assign full_name = author.first | append: ' ' | append: author.last %}
+      {% if author.first == site.first_name and last == site.last_name %}
         <strong>{{ full_name }}</strong>
-      {%- else -%}
-        {{ full_name }}
-      {%- endif -%}
-      {%- unless forloop.last %}, {% endunless -%}
+      {% else %}
+        <span>{{ full_name }}</span>
+      {% endif %}
+    {% endfor %}
+  </p>
+  <p class="paper-links">
+    {% if entry.abbr == 'arXiv' %}Preprint{% else %}{{ entry.abbr }}{% endif %}
+    {{ entry.year }}
+    <span class="divider" aria-hidden="true">|</span>
+    <a href="{{ entry.url }}">
+      {%- if entry.arxiv %}arXiv{% else %}Paper{% endif -%}
+    </a>
+    {%- if entry.code -%}
+      , <a href="{{ entry.code }}">Code</a>
+    {%- endif -%}
+    {%- if entry.lean -%}
+      , <a href="{{ entry.lean }}">Lean 4 proof</a>
+    {%- endif -%}
+    {%- for link in page.paper_links[entry.key] -%}
+      , <a href="{{ link[1] }}">{{ link[0] }}</a>
     {%- endfor %}
   </p>
-  {{ highlight.summary | markdownify }}
-  <div class="paper-links">
-    <a href="{{ entry.url }}">Paper</a>
-    {% if entry.code -%}
-      <a href="{{ entry.code }}">Code</a>
-    {%- endif %}
-    {% if entry.lean -%}
-      <a href="{{ entry.lean }}">Lean 4 proof</a>
-    {%- endif %}
-    {% for link in highlight.links %}
-      <a href="{{ link[1] }}">{{ link[0] }}</a>
-    {% endfor %}
-  </div>
 </article>

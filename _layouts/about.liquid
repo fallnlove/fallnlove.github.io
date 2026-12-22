@@ -9,38 +9,28 @@
     {% assign name = site.first_name | append: ' ' | append: site.last_name %}
     <div class="home-grid">
       <header class="identity">
-        <div class="identity-heading">
-          {% assign photo = page.profile.image | prepend: '/assets/img/' %}
-          {% include figure.liquid path=photo alt=name sizes="(max-width: 760px) 96px, 213px" loading="eager" cache_bust=true %}
-          <div>
-            <h1>{{ name }}</h1>
-            <p>
-              {{ page.profile.role -}}
-              <br>
-              <a href="{{ page.profile.institution_url }}">{{ page.profile.institution }}</a>
-            </p>
-          </div>
-        </div>
+        {% assign photo = page.profile.image | prepend: '/assets/img/' %}
+        {% include figure.liquid path=photo alt=name sizes="(max-width: 820px) 140px, 200px" loading="eager" cache_bust=true %}
+        <h1>{{ name }}</h1>
+        <p>{{ page.profile.role }}</p>
 
         <div class="profile-links">
-          <a class="profile-email" href="mailto:{{ socials.email | encode_email }}">{{ socials.email }}</a>
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"
+            ><i class="ti ti-school" aria-hidden="true"></i>Google Scholar</a
+          >
+          <a href="https://github.com/{{ socials.github_username }}"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a>
+          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}"><i class="ti ti-brand-linkedin" aria-hidden="true"></i>LinkedIn</a>
+          {% if socials.x_username %}
+            <a href="https://x.com/{{ socials.x_username }}"><i class="ti ti-brand-x" aria-hidden="true"></i>X / Twitter</a>
+          {% endif %}
           {% capture has_cv %}{% file_exists assets/pdf/cv.pdf %}{% endcapture %}
           {% if has_cv == 'true' %}
-            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}"><strong>CV (PDF)</strong></a>
-          {% endif %}
-          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Google Scholar</a>
-          <a href="https://github.com/{{ socials.github_username }}">GitHub</a>
-          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">LinkedIn</a>
-          {% if socials.x_username %}
-            <a href="https://x.com/{{ socials.x_username }}">X</a>
+            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}"><i class="ti ti-file-cv" aria-hidden="true"></i>CV</a>
           {% endif %}
         </div>
 
-        <nav aria-label="Main">
-          {% assign pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
-          {% for item in pages %}
-            <a href="{{ item.url | relative_url }}">{{ item.title | capitalize }}</a>
-          {% endfor %}
+        <a class="profile-email" href="mailto:{{ socials.email | encode_email }}">{{ socials.email }}</a>
+        <div class="home-tools">
           {% if site.search_enabled %}
             <button type="button" id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
               <i class="ti ti-search" aria-hidden="true"></i>
@@ -53,22 +43,25 @@
               <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
             </button>
           {% endif %}
-        </nav>
+        </div>
       </header>
 
       <main>
-        <section class="bio">
-          <h2>About me</h2>
-          {{ content }}
-        </section>
+        {{ content }}
         <section class="research">
-          <div class="research-heading">
-            <h2>Selected research</h2>
-            <a href="{{ '/publications/' | relative_url }}">All publications →</a>
-          </div>
+          <h2>Selected Publications</h2>
           {% bibliography --group_by none --template research --query @*[selected=true]* %}
           <p class="author-note">* Equal contribution</p>
         </section>
+
+        <nav aria-label="Main">
+          {% assign pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          {% for item in pages %}
+            <a href="{{ item.url | relative_url }}">
+              {% if item.url == '/publications/' %}All publications{% else %}{{ item.title | capitalize }}{% endif %}
+            </a>
+          {% endfor %}
+        </nav>
       </main>
     </div>
     {% include scripts.liquid %}
