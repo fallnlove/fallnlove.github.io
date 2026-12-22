@@ -1,0 +1,39 @@
+---
+---
+{% assign highlight = page.highlights[entry.key] %}
+<article id="{{ entry.key }}">
+  <div class="paper-heading">
+    <h3>
+      <a href="{{ entry.url }}">{{ entry.title }}</a>
+    </h3>
+    <span class="venue">
+      {% if entry.abbr == 'arXiv' %}Preprint{% else %}{{ entry.abbr }}{% endif %}
+      {{ entry.year }}
+    </span>
+  </div>
+  <p class="authors">
+    {% for author in entry.author_array -%}
+      {%- assign last = author.last | remove: '*' -%}
+      {%- assign full_name = author.first | append: ' ' | append: author.last -%}
+      {%- if author.first == site.first_name and last == site.last_name -%}
+        <strong>{{ full_name }}</strong>
+      {%- else -%}
+        {{ full_name }}
+      {%- endif -%}
+      {%- unless forloop.last %}, {% endunless -%}
+    {%- endfor %}
+  </p>
+  {{ highlight.summary | markdownify }}
+  <div class="paper-links">
+    <a href="{{ entry.url }}">Paper</a>
+    {% if entry.code -%}
+      <a href="{{ entry.code }}">Code</a>
+    {%- endif %}
+    {% if entry.lean -%}
+      <a href="{{ entry.lean }}">Lean 4 proof</a>
+    {%- endif %}
+    {% for link in highlight.links %}
+      <a href="{{ link[1] }}">{{ link[0] }}</a>
+    {% endfor %}
+  </div>
+</article>
