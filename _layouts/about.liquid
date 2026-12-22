@@ -4,11 +4,13 @@
     {% include head.liquid %}
     <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url | bust_file_cache }}">
   </head>
-  <body class="homepage">
+  <body class="homepage{% if site.navbar_fixed %} fixed-top-nav{% endif %}">
+    {% include header.liquid %}
+
     {% assign socials = site.data.socials %}
     {% assign name = site.first_name | append: ' ' | append: site.last_name %}
     <div class="home-grid">
-      <header class="identity">
+      <aside class="identity">
         {% assign photo = page.profile.image | prepend: '/assets/img/' %}
         {% include figure.liquid path=photo alt=name sizes="(max-width: 820px) 140px, 200px" loading="eager" cache_bust=true %}
         <h1>{{ name }}</h1>
@@ -30,21 +32,7 @@
         </div>
 
         <a class="profile-email" href="mailto:{{ socials.email | encode_email }}">{{ socials.email }}</a>
-        <div class="home-tools">
-          {% if site.search_enabled %}
-            <button type="button" id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
-              <i class="ti ti-search" aria-hidden="true"></i>
-            </button>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <button type="button" id="light-toggle" aria-label="Change theme" title="Change theme">
-              <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
-              <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
-              <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
-            </button>
-          {% endif %}
-        </div>
-      </header>
+      </aside>
 
       <main>
         {{ content }}
@@ -53,15 +41,6 @@
           {% bibliography --group_by none --template research --query @*[selected=true]* %}
           <p class="author-note">* Equal contribution</p>
         </section>
-
-        <nav aria-label="Main">
-          {% assign pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
-          {% for item in pages %}
-            <a href="{{ item.url | relative_url }}">
-              {% if item.url == '/publications/' %}All publications{% else %}{{ item.title | capitalize }}{% endif %}
-            </a>
-          {% endfor %}
-        </nav>
       </main>
     </div>
     {% include scripts.liquid %}
