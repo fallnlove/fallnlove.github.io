@@ -10,7 +10,6 @@ location: Moscow, Russia
 announcement: https://cs.hse.ru/iai/bayeslab/announcements/1080686455.html
 paper: https://arxiv.org/pdf/2508.04444
 slides:
-video: https://youtu.be/e9RBvASLrN0
 website:
 ---
 
