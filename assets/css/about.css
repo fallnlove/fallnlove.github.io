@@ -1,0 +1,258 @@
+/* Loaded only by the about layout. Keep the site's theme switch and search. */
+.homepage {
+  --global-text-color: #334256;
+  --global-theme-color: #09669b;
+  --global-hover-color: #09527f;
+  --global-divider-color: #dce3e8;
+  --heading: #162333;
+  --muted: #536478;
+  padding: 0;
+  font:
+    400 1rem/1.5 system-ui,
+    sans-serif;
+}
+
+[data-theme="dark"] .homepage {
+  --global-text-color: #d7e0eb;
+  --global-theme-color: #89ceff;
+  --global-hover-color: #b3dfff;
+  --global-divider-color: #404a57;
+  --heading: #f2f6fa;
+  --muted: #b0bfd2;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: 13.3125rem minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 3.75rem);
+  max-width: 65.125rem;
+  padding: 2.75rem 1.5rem;
+  margin: 0 auto;
+}
+
+.home-grid :is(h1, h2, h3, strong) {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.home-grid h1 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+
+.home-grid h2 {
+  margin: 0;
+  font-size: 1.625rem;
+  letter-spacing: -0.025em;
+}
+
+.home-grid h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.home-grid :is(a, button):focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 3px;
+}
+
+.home-grid h3 a {
+  color: var(--heading);
+}
+
+.home-grid :is(.identity-heading, nav) a {
+  color: var(--global-text-color);
+}
+
+.home-grid a strong {
+  color: var(--global-theme-color);
+}
+
+.identity :is(figure, p) {
+  margin: 0;
+}
+
+.identity img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 0.45rem;
+}
+
+.identity :is(.profile-links, nav) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-top: 1.35rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.identity :is(.profile-links, nav) a {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
+.identity :is(#light-toggle, #search-toggle) {
+  display: inline-grid;
+  place-items: center;
+  font-size: 1.15rem;
+  min-width: 1.75rem;
+  min-height: 2rem;
+}
+
+.identity #light-toggle i {
+  padding: 0;
+}
+
+.bio {
+  font-size: 1.0625rem;
+}
+
+.bio p {
+  margin: 0.8rem 0 0;
+}
+
+.bio a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
+}
+
+.research {
+  margin-top: 2rem;
+}
+
+.research-heading,
+.paper-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+}
+
+.research-heading a,
+.venue,
+.paper-links {
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.research .bibliography {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.research article {
+  padding: 1rem 0;
+  border-top: 1px solid var(--global-divider-color);
+  font-size: 0.98rem;
+}
+
+.research p {
+  margin: 0.45rem 0;
+}
+
+.research :is(.authors, .author-note, .venue) {
+  color: var(--muted);
+}
+
+.research .authors {
+  font-size: 0.875rem;
+  margin-top: 0.3rem;
+}
+
+.research .author-note {
+  font-size: 0.8125rem;
+  margin: 0;
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.65rem;
+}
+
+.paper-links a {
+  position: relative;
+}
+
+.paper-links a + a::before {
+  content: "·";
+  position: absolute;
+  left: -0.9rem;
+  color: var(--muted);
+}
+
+@media (max-width: 700px), (min-width: 761px) and (max-width: 990px) {
+  .paper-heading .venue {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.5rem 1.125rem;
+  }
+
+  .identity-heading {
+    display: grid;
+    grid-template-columns: min(26vw, 6rem) 1fr;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .home-grid h1 {
+    font-size: clamp(1.3rem, 6vw, 1.75rem);
+    margin: 0 0 0.3rem;
+  }
+
+  .identity :is(.profile-links, nav) {
+    margin-top: 0.8rem;
+    padding-top: 0.65rem;
+    font-size: 0.9375rem;
+    gap: 0.45rem 0.85rem;
+  }
+
+  .identity .profile-links {
+    padding-top: 0;
+    border: 0;
+  }
+
+  .identity :is(.profile-links, nav) a:not(.profile-email) {
+    flex-basis: auto;
+  }
+
+  .bio {
+    font-size: 1rem;
+  }
+
+  .research {
+    margin-top: 1.75rem;
+  }
+
+  .paper-links {
+    gap: 0.55rem 1.1rem;
+  }
+
+  .paper-links a + a::before {
+    content: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .identity nav {
+    column-gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+}

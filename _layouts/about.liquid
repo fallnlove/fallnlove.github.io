@@ -1,80 +1,76 @@
----
-layout: default
----
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url | bust_file_cache }}">
+  </head>
+  <body class="homepage">
+    {% assign socials = site.data.socials %}
+    {% assign name = site.first_name | append: ' ' | append: site.last_name %}
+    <div class="home-grid">
+      <header class="identity">
+        <div class="identity-heading">
+          {% assign photo = page.profile.image | prepend: '/assets/img/' %}
+          {% include figure.liquid path=photo alt=name sizes="(max-width: 760px) 96px, 213px" loading="eager" cache_bust=true %}
+          <div>
+            <h1>{{ name }}</h1>
+            <p>
+              {{ page.profile.role -}}
+              <br>
+              <a href="{{ page.profile.institution_url }}">{{ page.profile.institution }}</a>
+            </p>
+          </div>
+        </div>
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
+        <div class="profile-links">
+          <a class="profile-email" href="mailto:{{ socials.email | encode_email }}">{{ socials.email }}</a>
+          {% capture has_cv %}{% file_exists assets/pdf/cv.pdf %}{% endcapture %}
+          {% if has_cv == 'true' %}
+            <a href="{{ '/assets/pdf/cv.pdf' | relative_url }}"><strong>CV (PDF)</strong></a>
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+          <a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}">Google Scholar</a>
+          <a href="https://github.com/{{ socials.github_username }}">GitHub</a>
+          <a href="https://www.linkedin.com/in/{{ socials.linkedin_username }}">LinkedIn</a>
+          {% if socials.x_username %}
+            <a href="https://x.com/{{ socials.x_username }}">X</a>
+          {% endif %}
+        </div>
 
-    <div class="clearfix">{{ content }}</div>
+        <nav aria-label="Main">
+          {% assign pages = site.pages | where: 'nav', true | sort: 'nav_order' %}
+          {% for item in pages %}
+            <a href="{{ item.url | relative_url }}">{{ item.title | capitalize }}</a>
+          {% endfor %}
+          {% if site.search_enabled %}
+            <button type="button" id="search-toggle" aria-label="Search" title="Search" onclick="openSearchModal()">
+              <i class="ti ti-search" aria-hidden="true"></i>
+            </button>
+          {% endif %}
+          {% if site.enable_darkmode %}
+            <button type="button" id="light-toggle" aria-label="Change theme" title="Change theme">
+              <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+              <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
+              <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
+            </button>
+          {% endif %}
+        </nav>
+      </header>
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
-</div>
+      <main>
+        <section class="bio">
+          <h2>About me</h2>
+          {{ content }}
+        </section>
+        <section class="research">
+          <div class="research-heading">
+            <h2>Selected research</h2>
+            <a href="{{ '/publications/' | relative_url }}">All publications →</a>
+          </div>
+          {% bibliography --group_by none --template research --query @*[selected=true]* %}
+          <p class="author-note">* Equal contribution</p>
+        </section>
+      </main>
+    </div>
+    {% include scripts.liquid %}
+  </body>
+</html>
