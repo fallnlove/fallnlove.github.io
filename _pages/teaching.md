@@ -13,7 +13,7 @@ Invited Lecturer
 
 Recitation Instructor
 
-- Optimization Methods for Machine Learning (26/27) — I led recitations, explaining key concepts and working through problems with students.
+- Optimization Methods for Machine Learning (26/27)
 
 Teaching Assistant
 
